@@ -171,17 +171,22 @@ try {
   const consentContext = await browser.newContext({
     viewport: { width: 360, height: 800 },
     reducedMotion: "reduce",
+    userAgent: `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version()} Safari/537.36`,
   });
   const consentPage = await consentContext.newPage();
   const analyticsRequests = [];
-  await consentPage.route(/\/_vercel\/insights\/view(?:\?|$)/, async (route) => {
+  const viewEndpoint = /\/(?:_vercel\/insights|[a-f0-9]{16})\/view(?:\?|$)/;
+  await consentPage.route(viewEndpoint, async (route) => {
     analyticsRequests.push(route.request().postDataJSON());
     await route.fulfill({ status: 204 });
   });
-  // An old preference was set when the site did not send any analytics.
-  await consentPage.addInitScript(() => localStorage.setItem("arc.cookies.v1", "analytics"));
+  await consentPage.addInitScript(() => {
+    // Let the vendor script run in this test context. Beacons are intercepted above.
+    Object.defineProperty(navigator, "webdriver", { get: () => false });
+    localStorage.setItem("arc.cookies.v1", "analytics");
+  });
   await consentPage.goto(origin.href);
-  const script = consentPage.locator('script[src*="/_vercel/insights/"]');
+  const script = consentPage.locator('script[data-sdkn*="@vercel/analytics"]');
   assert.equal(await script.count(), 0, "La analítica requiere un consentimiento nuevo");
   const configure = consentPage.getByRole("button", { name: "Configurar", exact: true });
   if (await configure.isVisible()) {
@@ -190,7 +195,7 @@ try {
     assert.equal(await script.count(), 0, "Rechazar impide cargar el script");
     await consentPage.getByRole("button", { name: "Preferencias de cookies" }).click();
     await consentPage.getByLabel("Permitir analítica opcional").check();
-    const visit = consentPage.waitForRequest(/\/_vercel\/insights\/view(?:\?|$)/);
+    const visit = consentPage.waitForResponse(viewEndpoint);
     await consentPage.getByRole("button", { name: "Guardar preferencias" }).click();
     await visit;
     await consentPage.getByRole("button", { name: "Preferencias de cookies" }).click();
