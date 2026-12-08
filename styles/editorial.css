@@ -1,0 +1,130 @@
+.contact-form {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+}
+.contact-form > div:not(.hp):not(.toast) {
+  display: grid;
+  gap: 4px;
+}
+.contact-form label {
+  font-weight: 500;
+}
+.contact-form p {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+.contact-form p a {
+  text-decoration: underline;
+}
+.contact-form button {
+  justify-self: start;
+}
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+.status-empty {
+  padding: 28px 20px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-2);
+}
+.status-empty p + p {
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+.changelog-list > li {
+  border-top: 1px solid var(--hairline);
+  padding-block: 20px;
+}
+.changelog-list h3 {
+  margin-bottom: 8px;
+}
+.changelog-list ul {
+  margin-top: 12px;
+  list-style: square;
+  padding-left: 18px;
+}
+.blog-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+.blog-articles {
+  margin-block: 24px;
+}
+.blog-articles > li {
+  padding-block: 16px;
+  border-top: 1px solid var(--hairline);
+}
+.blog-articles > li:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.blog-articles a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.blog-articles a > svg {
+  color: var(--signal-ink);
+  margin-top: 8px;
+}
+.blog-articles h3 {
+  margin-block: 8px;
+}
+.blog-articles p {
+  color: var(--ink-2);
+}
+.blog-articles .cluster,
+.blog-byline {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+.blog-articles .blog-byline {
+  margin-top: 12px;
+}
+.blog-article {
+  display: grid;
+  min-width: 0;
+  gap: var(--gutter);
+  padding-block: 24px 80px;
+  border-top: 1px solid var(--hairline);
+}
+.blog-article article {
+  min-width: 0;
+}
+.blog-article .blog-byline {
+  margin-bottom: 24px;
+}
+.legal-identity > div {
+  display: grid;
+  gap: 4px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.legal-identity dt {
+  font-weight: 600;
+}
+.legal-chapter {
+  padding-block: 12px;
+}
+.legal-chapter h2 {
+  font-size: var(--type-h3);
+  margin-bottom: 12px;
+}
+.legal-chapter p + .placeholder {
+  margin-top: 8px;
+}
+@media (min-width: 720px) {
+  .blog-article {
+    grid-template-columns: minmax(150px, 2fr) minmax(0, 7fr);
+  }
+  .blog-article .article-toc {
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+    align-self: start;
+  }
+}

@@ -1,0 +1,32 @@
+.frame {
+  width: min(calc(100% - var(--margin) * 2), var(--container));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.grid-system {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.grid-overlay > div {
+  height: 100%;
+  gap: var(--gutter);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.grid-overlay[hidden] {
+  display: none;
+}
+.grid-overlay i {
+  background: color-mix(in srgb, var(--signal) 8%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--signal) 22%, transparent);
+}

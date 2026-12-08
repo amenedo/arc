@@ -1,0 +1,13 @@
+{/* @meta {"title":"Cómo pensar el coste de la IA por tarea","description":"Cuenta contexto, salida, validaciones y reintentos antes de comparar rutas.","date":"[fecha pendiente]","tags":["Coste"],"order":2,"draft":true,"author":"[nombre pendiente]"} */}
+
+## El denominador correcto
+
+Una tarea puede requerir varias peticiones. El mejor punto de comparación es el resultado que recibe quien usa la aplicación. Por ejemplo, para un extractor es un documento procesado con campos válidos, aunque internamente tenga un intento inicial y un respaldo.
+
+## Registra el coste de cada paso
+
+Cuenta los tokens de entrada y salida por intento. Añade el coste de validación y revisión cuando forme parte del flujo. Mantén los supuestos separados del total para que otro equipo pueda reproducir la comparación. Usa una referencia coherente con la tarea y la calidad mínima requerida.
+
+## Haz visible el volumen
+
+Una ruta que ahorra mucho en una clase poco frecuente puede cambiar poco el total. Agrupa el volumen por tarea y revisa cómo evoluciona con el producto. La [calculadora](/precios) permite editar supuestos. El [glosario](/docs/glosario) explica la diferencia entre estimación y respaldo.

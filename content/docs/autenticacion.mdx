@@ -1,0 +1,13 @@
+{/* @meta {"title":"Autenticación","description":"Lee cómo se gestionarían claves, permisos y errores de autorización.","date":"[fecha pendiente]","tags":["Guía"],"order":3,"draft":true} */}
+
+## Clave del servidor
+
+El ejemplo usa `Authorization: Bearer CLAVE_DE_EJEMPLO`. Carga las claves desde un almacén de secretos del servidor. El código que llega al navegador y los repositorios son visibles para más personas y quedan fuera de ese límite.
+
+## Ciclo de vida
+
+Separa las claves por entorno y los permisos por proyecto. Para sustituir una clave, prepara la nueva, actualiza el cliente y revoca la anterior tras comprobar el tráfico.
+
+## Respuestas de autorización
+
+Un `401` indica credencial ausente o inválida. Un `403` indica que la credencial carece de permiso para la operación. Consulta [errores de API](/docs/api/errores) y [seguridad](/seguridad).

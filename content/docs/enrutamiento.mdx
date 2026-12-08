@@ -1,0 +1,13 @@
+{/* @meta {"title":"Enrutamiento","description":"Define la prioridad, las capacidades requeridas y la política de respaldo.","date":"[fecha pendiente]","tags":["Guía"],"order":4,"draft":true} */}
+
+## Prioridad de la petición
+
+La política `balanced` aplica primero las restricciones y después estima coste y dificultad. `lowest_cost` favorece la opción elegible de menor coste. `quality` favorece opciones con mayor capacidad estimada para la tarea.
+
+## Pistas y restricciones
+
+Un equipo puede identificar una tarea de extracción con una pista y exigir herramientas o contexto largo. Las restricciones sobre capacidades, familias y proveedores actúan como filtros. Las pistas solo ayudan a estimar la dificultad.
+
+## Respaldo
+
+El respaldo busca otra opción que cumpla las mismas restricciones. Agotar las opciones produce un error de ruta. Consulta [la referencia de chat](/docs/api/chat-completions), [los límites](/docs/limites) y [la demostración](/playground).

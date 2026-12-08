@@ -1,0 +1,11 @@
+{/* @meta {"title":"Errores de API","description":"Identifica errores de entrada, credenciales, capacidad y respaldo.","date":"[fecha pendiente]","tags":["API"],"order":7,"draft":true} */}
+
+## Formato
+
+La respuesta agrupa `message`, `type` y `code` en `error`. Usa el código para ramas de control y el mensaje para diagnóstico. Evita registrar claves o mensajes de usuario al guardar trazas.
+
+<ErrorCodes />
+
+## Reintentos
+
+Corrige un `400` antes de repetir. Revisa permisos en un `401` o `403`. Ante `429` o un fallo temporal, respeta la indicación del servidor cuando exista y añade espera entre intentos. Define un límite total para evitar repetir una operación con efectos externos. Revisa [límites](/docs/limites) y [autenticación](/docs/autenticacion).

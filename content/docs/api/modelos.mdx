@@ -1,0 +1,15 @@
+{/* @meta {"title":"API de modelos","description":"Consulta la estructura del catálogo y sus campos.","date":"[fecha pendiente]","tags":["API"],"order":6,"draft":true} */}
+
+## Petición GET
+
+`GET /v1/models` devuelve en el ejemplo las familias elegibles para el proyecto. El catálogo describe familias y niveles para que el cliente pueda presentar requisitos antes de solicitar una ruta.
+
+<CodeSample
+  code={
+    '{ "object": "list", "data": [{ "id": "modelo-pequeno", "object": "model", "capabilities": ["text"] }] }'
+  }
+/>
+
+## Uso del catálogo
+
+Comprueba capacidades en el momento de preparar la tarea. Los nombres de familia son etiquetas de catálogo y la selección concreta dependerá de la política. La ventana de contexto depende de la versión del modelo. Consulta el [catálogo](/modelos) y los [límites](/docs/limites).

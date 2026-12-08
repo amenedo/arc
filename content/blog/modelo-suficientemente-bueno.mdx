@@ -1,0 +1,13 @@
+{/* @meta {"title":"Qué es un modelo suficientemente bueno","description":"Define qué debe cumplir una respuesta antes de decidir cuánta capacidad necesita.","date":"[fecha pendiente]","tags":["Calidad"],"order":3,"draft":true,"author":"[nombre pendiente]"} */}
+
+## Define la respuesta aceptable
+
+Una clasificación puede exigir una etiqueta válida. Un resumen puede exigir cobertura y referencias que apunten a las fuentes. Describe el criterio antes de mirar qué modelo lo cumple. Incluye casos con entradas incompletas y solicitudes ambiguas.
+
+## Revisa resultados a ciegas
+
+Usa un conjunto etiquetado por el equipo y oculta la identidad del modelo al evaluar el resultado. Registra los errores que cambian decisiones y los defectos de formato por separado. Aprovecha los errores para mejorar el conjunto de ejemplos.
+
+## Ruta con un margen de seguridad
+
+Cuando una tarea es incierta, amplía el contexto o conserva la posibilidad de revisión. Si reduce el coste y cumple el umbral, puedes enviar más peticiones por esa ruta y revisar periódicamente si el reparto sigue teniendo sentido. Prueba [el playground](/playground) y revisa [la política de enrutamiento](/docs/enrutamiento).

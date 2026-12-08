@@ -1,0 +1,21 @@
+{/* @meta {"title":"Conceptos de la API","description":"Aprende los conceptos que usa una política de enrutamiento.","date":"[fecha pendiente]","tags":["Guía"],"order":1,"draft":true} */}
+
+## Petición y tarea
+
+Una petición combina mensajes y restricciones. La tarea es lo que quieres conseguir con la respuesta, como clasificar un mensaje en una lista cerrada o resumir un conjunto de documentos. Define un resultado que puedas revisar antes de elegir una política.
+
+<Steps
+  rows={[
+    ["Define la tarea", "Indica el formato de la salida que esperas."],
+    ["Añade restricciones", "Limita capacidades o familias según el contexto."],
+    ["Comprueba la salida", "Valida el resultado antes de automatizar la decisión."],
+  ]}
+/>
+
+## Modelo elegible
+
+La política descarta familias que carecen de las capacidades exigidas o que el equipo ha excluido. Entre las elegibles, estima el coste y el umbral de calidad. La respuesta del ejemplo adjunta la elección a la respuesta para que puedas revisar el recorrido.
+
+## Referencia y respaldo
+
+Compara frente a la misma tarea, contando todos los intentos. Un respaldo se intenta ante fallos elegibles y dentro del presupuesto de la petición. Sigue con el [inicio rápido](/docs/inicio-rapido) o revisa [cómo funciona el enrutador](/como-funciona).

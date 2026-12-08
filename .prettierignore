@@ -1,0 +1,8 @@
+.next/
+.qa/
+node_modules/
+.agents/
+transitions/
+public/brand/
+package-lock.json
+data/generated/

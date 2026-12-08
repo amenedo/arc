@@ -1,0 +1,15 @@
+{/* @meta {"title":"Inicio rápido","description":"Construye una petición de ejemplo y lee el modelo que se habría elegido.","date":"[fecha pendiente]","tags":["Guía"],"order":2,"draft":true} */}
+
+## 1. Prepara el cliente
+
+Usa la URL ficticia `https://api.arc.example/v1` y el texto de muestra `CLAVE_DE_EJEMPLO`. Puedes copiar el ejemplo para conocer el contrato. La URL utiliza un dominio reservado.
+
+## 2. Envía los mensajes
+
+El campo `model` vale `arc-auto` cuando quieres delegar la selección. Los roles del ejemplo son `system`, `user` y `assistant`. Envía una pregunta breve y define una política de enrutamiento.
+
+<CodeTabs />
+
+## 3. Lee la ruta elegida
+
+`choices[0].message.content` contiene el texto. El objeto `routing` explica el nivel que habría elegido el enrutador. Antes de integrar, revisa [autenticación](/docs/autenticacion), [el esquema de respuesta](/docs/api/chat-completions) y el [playground](/playground).
