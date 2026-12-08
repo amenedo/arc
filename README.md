@@ -6,6 +6,12 @@ arc. propone una capa de enrutamiento entre una aplicación y varios modelos de 
 
 Este repositorio contiene el sitio web de arc., construido con Next.js y TypeScript. Incluye documentación en MDX, un catálogo de modelos y un playground que permite explorar cómo podrían cambiar las decisiones de enrutamiento según la tarea. Los resultados del playground se simulan en el navegador. La ejecución de modelos y la API de enrutamiento están en diseño.
 
+## Demo de extracción con Grok
+
+Abre el [playground de arc.](https://arcrouter.vercel.app/playground) y elige un pedido ficticio en español. La demo muestra por qué la política de ejemplo lo dirige a Grok y comprueba la salida JSON, con producto, cantidad final y fecha de entrega. La web utiliza respuestas preparadas identificadas como simulaciones.
+
+`npm run test:grok` ejercita el adaptador de la API Responses con respuestas simuladas y comprueba el rechazo de una salida inválida. El adaptador solo se ejecuta en Node.js. Con acceso autorizado a la API, define `XAI_API_KEY` y `XAI_MODEL` en el entorno local y ejecuta `npm run test:grok -- --live fecha` para enviar un único pedido ficticio y comparar la salida real con la esperada. La prueba en vivo consume cuota de la cuenta.
+
 ## Arranque local
 
 Requiere Node.js 24 o posterior.

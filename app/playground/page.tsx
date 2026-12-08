@@ -1,4 +1,5 @@
 import { PageShell } from "@/components/layout/page-shell";
+import { GrokExtraction } from "@/components/product/grok-extraction";
 import { PlaygroundPanel } from "@/components/product/playground-panel";
 import { ActionLink, Cluster, Prose, SwissSection } from "@/components/ui/system";
 import { getPage } from "@/data/inventory";
@@ -9,10 +10,13 @@ export const metadata = pageMetadata(page);
 export default function PlaygroundPage() {
   return (
     <PageShell page={page}>
-      <SwissSection number="01" title="Simula una petición" label="Demostración">
+      <SwissSection number="01" title="Extrae campos de un pedido con Grok" label="Salida JSON">
+        <GrokExtraction />
+      </SwissSection>
+      <SwissSection number="02" title="Simula una petición" label="Demostración">
         <PlaygroundPanel />
       </SwissSection>
-      <SwissSection number="02" title="Cómo leer la simulación" label="Criterios">
+      <SwissSection number="03" title="Cómo leer la simulación" label="Criterios">
         <Prose>
           <p>
             El navegador estima una ruta a partir de la política y el ejemplo. Cada escenario
