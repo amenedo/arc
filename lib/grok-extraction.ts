@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { extractionSchema, type Extraction } from "../data/grok-extraction.ts";
 
+export type GrokExtractionResponse = { model: string; result: Extraction };
+
 const responseSchema = z.object({
   status: z.literal("completed"),
   model: z.string().min(1),
@@ -16,7 +18,7 @@ export async function extractWithGrok(
   text: string,
   { apiKey, model }: { apiKey: string; model: string },
   request = fetch,
-): Promise<{ model: string; result: Extraction }> {
+): Promise<GrokExtractionResponse> {
   const response = await request("https://api.x.ai/v1/responses", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },

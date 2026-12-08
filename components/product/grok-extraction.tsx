@@ -1,14 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { extractionExamples, extractionSchema, grokExtractionRoute } from "@/data/grok-extraction";
+import { extractionExamples, grokExtractionRoute } from "@/data/grok-extraction";
+import type { GrokExtractionResponse } from "@/lib/grok-extraction";
 import { CodeSample } from "./code-block";
 
-export function GrokExtraction() {
+export function GrokExtraction({
+  results,
+}: {
+  results: { id: string; response: GrokExtractionResponse | null }[] | null;
+}) {
   const [example, setExample] = useState<(typeof extractionExamples)[number]>(
     extractionExamples[0],
   );
-  const [result, setResult] = useState<typeof example.expected | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  const response = results?.find(({ id }) => id === example.id)?.response;
 
   return (
     <div className="playground-board">
@@ -16,7 +22,7 @@ export function GrokExtraction() {
         className="playground-input stack"
         onSubmit={(event) => {
           event.preventDefault();
-          setResult(example.expected);
+          setShowResult(true);
         }}
       >
         <p>Extrae el producto, la cantidad y la fecha de entrega de un pedido en español.</p>
@@ -28,7 +34,7 @@ export function GrokExtraction() {
             const selected = extractionExamples.find(({ id }) => id === event.target.value);
             if (selected) {
               setExample(selected);
-              setResult(null);
+              setShowResult(false);
             }
           }}
         >
@@ -39,24 +45,30 @@ export function GrokExtraction() {
           ))}
         </select>
         <p>{example.text}</p>
-        <button className="swiss-button button-primary" type="submit">
-          Simular extracción
-        </button>
+        {response && (
+          <button className="swiss-button button-primary" type="submit">
+            Ver extracción de Grok
+          </button>
+        )}
       </form>
       <div className="playground-output" data-tone="inverse">
         <div className="playground-result stack">
-          <strong>Resultado simulado</strong>
-          <p>La demo usa ejemplos preparados y funciona sin llamar a la API de Grok.</p>
-          <p>Proveedor previsto: {grokExtractionRoute.provider}</p>
+          <strong>Respuesta de la API de Grok</strong>
           <p>{grokExtractionRoute.reason}</p>
-          <p role="status">
-            {result
-              ? extractionSchema.safeParse(result).success
-                ? "La salida cumple el esquema."
-                : "La salida no cumple el esquema."
-              : "Ejecuta la simulación para ver el JSON."}
-          </p>
-          {result && <CodeSample code={JSON.stringify(result, null, 2)} />}
+          {response ? (
+            <p role="status">
+              {showResult
+                ? `Modelo: ${response.model}. La respuesta cumple el esquema JSON.`
+                : "Grok procesó este pedido al preparar el despliegue. Abre la respuesta para ver el JSON."}
+            </p>
+          ) : (
+            <p role="status">
+              {results
+                ? "No se pudo obtener una respuesta válida de Grok para este pedido."
+                : "La conexión a Grok todavía está pendiente de configuración."}
+            </p>
+          )}
+          {showResult && response && <CodeSample code={JSON.stringify(response.result, null, 2)} />}
         </div>
       </div>
     </div>

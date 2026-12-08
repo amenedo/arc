@@ -8,7 +8,9 @@ Este repositorio contiene el sitio web de arc., construido con Next.js y TypeScr
 
 ## Demo de extracción con Grok
 
-Abre el [playground de arc.](https://arcrouter.vercel.app/playground) y elige un pedido ficticio en español. La demo muestra por qué la política de ejemplo lo dirige a Grok y comprueba la salida JSON, con producto, cantidad final y fecha de entrega. La web utiliza respuestas preparadas identificadas como simulaciones.
+Abre el [playground de arc.](https://arcrouter.vercel.app/playground) y elige un pedido ficticio en español. La demo muestra por qué la política de ejemplo lo dirige a Grok y valida la salida JSON, con producto, cantidad final y fecha de entrega.
+
+Para activar la demo en Vercel, configura `XAI_API_KEY` como variable sensible de producción y `XAI_MODEL` con un modelo de Grok compatible con salidas estructuradas. Publica un nuevo despliegue. La compilación consulta Grok para los tres pedidos ficticios y publica únicamente las salidas validadas y el nombre del modelo. Abrir la página o cambiar de ejemplo no consume cuota.
 
 `npm run test:grok` ejercita el adaptador de la API Responses con respuestas simuladas y comprueba el rechazo de una salida inválida. El adaptador solo se ejecuta en Node.js. Con acceso autorizado a la API, define `XAI_API_KEY` y `XAI_MODEL` en el entorno local y ejecuta `npm run test:grok -- --live fecha` para enviar un único pedido ficticio y comparar la salida real con la esperada. La prueba en vivo consume cuota de la cuenta.
 

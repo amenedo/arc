@@ -35,7 +35,6 @@ export const extractionExamples = [
 }[];
 
 export const grokExtractionRoute = {
-  provider: "Grok (xAI)",
   reason:
     "La política de esta demo dirige a Grok las tareas de extracción que requieren un esquema JSON.",
 };

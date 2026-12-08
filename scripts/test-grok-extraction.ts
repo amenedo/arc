@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { extractionExamples } from "../data/grok-extraction.ts";
-import { extractWithGrok } from "./grok-extraction.ts";
+import { extractWithGrok } from "../lib/grok-extraction.ts";
 
 const mockResponse = (result: unknown) =>
   Response.json({
