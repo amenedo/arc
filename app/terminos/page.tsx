@@ -17,8 +17,8 @@ export default function TermsPage() {
           "Consultas y privacidad",
           <p key="links">
             Consulta el <Link href="/aviso-legal">aviso legal</Link> y la{" "}
-            <Link href="/privacidad">política de privacidad</Link>. Puedes enviar dudas a través del{" "}
-            <Link href="/contacto">formulario de contacto</Link>.
+            <Link href="/privacidad">política de privacidad</Link>. Para consultas, revisa los{" "}
+            <Link href="/contacto">recursos de contacto</Link>.
           </p>,
         ],
       ]}

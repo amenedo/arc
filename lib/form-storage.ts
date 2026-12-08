@@ -2,15 +2,51 @@ import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
 
+const maxFormBytes = 24 * 1024;
+
 export async function receiveForm<Input extends { arc_hp?: string }>(
   request: Request,
   schema: z.ZodType<Input>,
   table: "waitlist" | "contact_messages",
   payload: (input: Input) => Record<string, string>,
 ) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(request.url).origin) {
+    return NextResponse.json(
+      { ok: false, error: "Origen del envío no permitido." },
+      { status: 403 },
+    );
+  }
+  const contentType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return NextResponse.json({ ok: false, error: "Envía el formulario en JSON." }, { status: 415 });
+  }
   let json: unknown;
   try {
-    json = await request.json();
+    const body = request.body?.getReader();
+    let remaining = maxFormBytes;
+    let text = "";
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    if (body) {
+      try {
+        for (;;) {
+          const { done, value } = await body.read();
+          if (done) break;
+          remaining -= value.byteLength;
+          if (remaining < 0) {
+            await body.cancel().catch(() => undefined);
+            return NextResponse.json(
+              { ok: false, error: "El envío es demasiado largo." },
+              { status: 413 },
+            );
+          }
+          text += decoder.decode(value, { stream: true });
+        }
+      } finally {
+        body.releaseLock();
+      }
+    }
+    json = JSON.parse(text + decoder.decode());
   } catch {
     return NextResponse.json(
       { ok: false, error: "El envío debe tener un formato válido." },

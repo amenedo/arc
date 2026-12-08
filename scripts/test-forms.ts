@@ -13,10 +13,10 @@ assert.equal(
   "nombre@ejemplo.example",
 );
 assert.equal(contactSchema.safeParse({ ...example, type: "Inexistente" }).success, false);
-async function submit(path: string, value: unknown) {
+async function submit(path: string, value: unknown, headers: Record<string, string> = {}) {
   const response = await fetch(new URL(path, origin), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(value),
   });
   return { status: response.status, data: await response.json() };
@@ -41,4 +41,10 @@ assert.ok(failure.data.fields.message);
 const success = await submit("/api/contacto", example);
 assert.equal(success.status, 200);
 assert.equal(success.data.ok, true);
-console.log("6 peticiones de formularios correctas. Validación, repetición y honeypot.");
+const oversized = await submit("/api/contacto", { ...example, message: "x".repeat(25 * 1024) });
+assert.equal(oversized.status, 413);
+const crossSite = await submit("/api/contacto", example, { Origin: "https://otra-web.example" });
+assert.equal(crossSite.status, 403);
+const wrongType = await submit("/api/contacto", example, { "Content-Type": "text/plain" });
+assert.equal(wrongType.status, 415);
+console.log("9 peticiones verificadas: validación, honeypot, tipo, tamaño y origen.");

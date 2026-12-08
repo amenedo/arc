@@ -45,7 +45,7 @@ async function createContext(theme, reducedMotion = "reduce") {
     permissions: ["clipboard-read", "clipboard-write"],
   });
   await context.addInitScript(() => {
-    localStorage.setItem("arc.cookies.v1", "essential");
+    localStorage.setItem("arc.cookies.v2", "essential");
   });
   return context;
 }
@@ -173,19 +173,43 @@ try {
     reducedMotion: "reduce",
   });
   const consentPage = await consentContext.newPage();
+  const analyticsRequests = [];
+  await consentPage.route(/\/_vercel\/insights\/view(?:\?|$)/, async (route) => {
+    analyticsRequests.push(route.request().postDataJSON());
+    await route.fulfill({ status: 204 });
+  });
+  // An old preference was set when the site did not send any analytics.
+  await consentPage.addInitScript(() => localStorage.setItem("arc.cookies.v1", "analytics"));
   await consentPage.goto(origin.href);
-  await consentPage.getByRole("button", { name: "Configurar", exact: true }).click();
-  await consentPage.getByLabel("Permitir analítica opcional").check();
-  await consentPage.getByRole("button", { name: "Guardar preferencias" }).click();
+  const script = consentPage.locator('script[src*="/_vercel/insights/"]');
+  assert.equal(await script.count(), 0, "La analítica requiere un consentimiento nuevo");
+  const configure = consentPage.getByRole("button", { name: "Configurar", exact: true });
+  if (await configure.isVisible()) {
+    await consentPage.getByRole("button", { name: "Rechazar todo" }).click();
+    await consentPage.reload();
+    assert.equal(await script.count(), 0, "Rechazar impide cargar el script");
+    await consentPage.getByRole("button", { name: "Preferencias de cookies" }).click();
+    await consentPage.getByLabel("Permitir analítica opcional").check();
+    const visit = consentPage.waitForRequest(/\/_vercel\/insights\/view(?:\?|$)/);
+    await consentPage.getByRole("button", { name: "Guardar preferencias" }).click();
+    await visit;
+    await consentPage.getByRole("button", { name: "Preferencias de cookies" }).click();
+    await consentPage.getByLabel("Permitir analítica opcional").uncheck();
+    await consentPage.getByRole("button", { name: "Guardar preferencias" }).click();
+    const events = analyticsRequests.length;
+    await consentPage
+      .getByRole("link", { name: "Probar el simulador", exact: true })
+      .first()
+      .click();
+    await consentPage.waitForURL(/\/playground\/?$/);
+    // Let the previously loaded analytics listener process the client-side navigation.
+    await consentPage.waitForTimeout(500);
+    assert.equal(analyticsRequests.length, events, "Retirar el permiso corta los nuevos eventos");
+  } else {
+    await consentPage.getByRole("button", { name: "Entendido" }).click();
+  }
   assert.equal(
-    await consentPage.evaluate(() => localStorage.getItem("arc.cookies.v1")),
-    "analytics",
-  );
-  await consentPage.getByRole("button", { name: "Preferencias de cookies" }).click();
-  await consentPage.getByLabel("Permitir analítica opcional").uncheck();
-  await consentPage.getByRole("button", { name: "Guardar preferencias" }).click();
-  assert.equal(
-    await consentPage.evaluate(() => localStorage.getItem("arc.cookies.v1")),
+    await consentPage.evaluate(() => localStorage.getItem("arc.cookies.v2")),
     "essential",
   );
   await consentContext.close();

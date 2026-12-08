@@ -1,3 +1,6 @@
+import { cookiePreferenceKey } from "../lib/cookie-preferences";
+import { site } from "./site";
+
 export const privacyChapters = [
   [
     "Datos que tratamos",
@@ -5,7 +8,9 @@ export const privacyChapters = [
   ],
   [
     "Finalidades y bases jurídicas",
-    "Gestionar consultas y responder a solicitudes puede apoyarse en el artículo 6.1.b del RGPD si se trata de medidas precontractuales pedidas por la persona. Las comunicaciones de la lista de espera se basan en su consentimiento. Los registros de seguridad se limitarán a la operación del sitio y se revisará su base antes de publicar.",
+    site.analyticsEnabled
+      ? "Si das tu consentimiento, Vercel Web Analytics mide las visitas para entender qué páginas se utilizan. La medición excluye los parámetros de las URL y el contenido de formularios y del simulador."
+      : "Gestionar consultas puede apoyarse en el artículo 6.1.b del RGPD si se trata de medidas precontractuales pedidas por la persona. Las comunicaciones de la lista de espera se basan en su consentimiento.",
   ],
   [
     "Conservación",
@@ -13,7 +18,9 @@ export const privacyChapters = [
   ],
   [
     "Destinatarios y encargados",
-    "La edición publicada utiliza ChatGPT Sites para alojar páginas y recursos estáticos.",
+    site.analyticsEnabled
+      ? "Vercel aloja esta edición y presta el servicio de analítica opcional."
+      : "El proveedor de alojamiento sirve las páginas y los recursos del sitio.",
   ],
   [
     "Transferencias internacionales",
@@ -68,18 +75,12 @@ export const cookiesTable = [
     "Hasta que lo cambies o borres el almacenamiento",
   ],
   [
-    "arc.cookies.v1",
+    cookiePreferenceKey,
     "Almacenamiento local técnico",
     "Recuerda la preferencia de cookies",
     "Hasta que la cambies o borres el almacenamiento",
   ],
-  [
-    "Analítica",
-    "Opcional",
-    "Medición agregada, pendiente de configuración",
-    "[duración de analítica pendiente]",
-  ],
-] as const;
+];
 
 export const legalSources = [
   ["Texto del RGPD", "https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807"],

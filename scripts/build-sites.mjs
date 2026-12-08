@@ -39,6 +39,7 @@ const env = {
   ARC_EXPORT_BUILD: "1",
   ARC_TURBO_ROOT: root,
   NEXT_PUBLIC_ARC_STATIC_SITE: "1",
+  NEXT_PUBLIC_ARC_ANALYTICS: "0",
   NEXT_PUBLIC_SITE_URL:
     process.env.NEXT_PUBLIC_SITE_URL || "https://arc-enrutador.viridcurlew2.chatgpt.site",
 };

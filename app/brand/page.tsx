@@ -108,7 +108,7 @@ export default function BrandPage() {
           >
             {/* El SVG externo es el propio archivo descargable. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/brand/arc-${id}.svg`} alt="" />
+            <img src={`/brand/arc-${id}.svg`} alt="" loading="lazy" decoding="async" />
             <span>
               {name}
               <Icon name="download" size={16} />

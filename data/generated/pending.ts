@@ -169,12 +169,6 @@ export const pendingMarkers = [
     "page": null
   },
   {
-    "marker": "[duración de analítica pendiente]",
-    "source": "data/legal.ts",
-    "line": 80,
-    "page": null
-  },
-  {
     "marker": "[PORCENTAJE POR DEFINIR]",
     "source": "data/plans.ts",
     "line": 1,

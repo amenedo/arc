@@ -52,6 +52,8 @@ Sin las variables de Supabase, el endpoint devuelve un resultado de prueba e imp
 
 ## Comprobaciones
 
+En Vercel, habilita Web Analytics en el proyecto y configura `NEXT_PUBLIC_ARC_ANALYTICS=1` para producción. El sitio carga el script después de aceptar la medición en el aviso de cookies y deja de enviar visitas al retirar el permiso.
+
 Para comprobar la edición de Sites, ejecuta `npm run build:sites` y `npm run test:sites`. La exportación usa `out/` y deja fuera las rutas privadas de desarrollo y los formularios que requieren servidor.
 
 Con la compilación de producción servida en el puerto 4173, ejecuta:
